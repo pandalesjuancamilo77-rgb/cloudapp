@@ -1,56 +1,323 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CloudApp</title>
+    <title>NebulaApp Dashboard</title>
 
-    <style>
-        body{
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            text-align: center;
-            padding-top: 60px;
-        }
+```
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
 
-        .contenedor{
-            background: white;
-            width: 60%;
-            margin: auto;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
-        }
+    body{
+        font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+        background:linear-gradient(135deg,#0a0a2e,#1a1a4e,#0a0a2e);
+        color:white;
+        min-height:100vh;
+        padding:20px;
+    }
 
-        h1{
-            color: #0077cc;
-        }
+    .container{
+        max-width:1200px;
+        margin:auto;
+    }
 
-        p{
-            font-size: 18px;
-        }
-    </style>
+    .header{
+        text-align:center;
+        padding:40px 0;
+        border-bottom:2px solid #4a90d9;
+        margin-bottom:30px;
+    }
+
+    .header h1{
+        color:#4a90d9;
+        font-size:3rem;
+    }
+
+    .header p{
+        color:#aab8c5;
+    }
+
+    .menu{
+        background:rgba(255,255,255,.05);
+        border:1px solid #4a90d9;
+        border-radius:10px;
+        margin-bottom:30px;
+        padding:15px;
+    }
+
+    .menu ul{
+        display:flex;
+        justify-content:center;
+        gap:20px;
+        flex-wrap:wrap;
+        list-style:none;
+    }
+
+    .menu li{
+        cursor:pointer;
+        padding:10px 20px;
+        border-radius:8px;
+        transition:.3s;
+    }
+
+    .menu li:hover,
+    .menu li.active{
+        background:#4a90d9;
+    }
+
+    .section{
+        display:none;
+    }
+
+    #dashboard{
+        display:block;
+    }
+
+    .content-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:20px;
+    }
+
+    .card{
+        background:rgba(255,255,255,.05);
+        padding:25px;
+        border-radius:15px;
+        border:1px solid rgba(74,144,217,.3);
+    }
+
+    .card h3{
+        color:#4a90d9;
+        margin:10px 0;
+    }
+
+    .card p{
+        color:#b8c4d0;
+    }
+
+    .image-container,
+    .table-container,
+    .form-container,
+    .dynamic-content{
+        background:rgba(255,255,255,.05);
+        padding:25px;
+        border-radius:15px;
+        border:1px solid rgba(74,144,217,.3);
+    }
+
+    img{
+        width:100%;
+        border-radius:10px;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    th,td{
+        padding:12px;
+        border-bottom:1px solid rgba(255,255,255,.1);
+    }
+
+    th{
+        background:rgba(74,144,217,.2);
+        color:#4a90d9;
+    }
+
+    input,
+    select,
+    textarea{
+        width:100%;
+        padding:12px;
+        margin-top:5px;
+        margin-bottom:15px;
+        border-radius:8px;
+        border:1px solid #4a90d9;
+        background:rgba(255,255,255,.08);
+        color:white;
+    }
+
+    button{
+        background:#4a90d9;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#3678bb;
+    }
+
+    .footer{
+        text-align:center;
+        margin-top:40px;
+        padding-top:20px;
+        border-top:1px solid #4a90d9;
+        color:#aab8c5;
+    }
+
+    #dynamicInfo{
+        margin-top:20px;
+        padding:20px;
+        background:rgba(74,144,217,.1);
+        border-radius:10px;
+    }
+</style>
+```
+
 </head>
 <body>
 
-    <div class="contenedor">
-        <h1>Aplicación en la Nube ☁️</h1>
+<div class="container">
 
-        <p><strong>Estudiante:</strong> Juan Pérez</p>
+```
+<div class="header">
+    <h1>🌌 NebulaApp</h1>
+    <p>Desarrollador: juan camilo pandales</p>
+</div>
 
-        <p>La aplicación está alojada en la nube correctamente.</p>
+<div class="menu">
+    <ul>
+        <li class="active" onclick="showSection('dashboard')">Dashboard</li>
+        <li onclick="showSection('images')">Imágenes</li>
+        <li onclick="showSection('forms')">Formulario</li>
+        <li onclick="showSection('dynamic')">Dinámico</li>
+    </ul>
+</div>
 
-        <p>Servidor funcionando 24/7 desde internet.</p>
+<div id="dashboard" class="section">
+    <div class="content-grid">
 
-        <p id="fecha"></p>
+        <div class="card">
+            <h3>✅ Estado</h3>
+            <p>Aplicación desplegada exitosamente en la nube.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Disponibilidad</h3>
+            <p>Servidor activo 24/7.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 Conectividad</h3>
+            <p>Alta disponibilidad global.</p>
+        </div>
+
     </div>
+</div>
 
-    <script>
-        const fecha = new Date();
+<div id="images" class="section">
+    <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200" alt="Cloud">
+        <p>Infraestructura Cloud de NebulaApp.</p>
+    </div>
+</div>
 
-        document.getElementById("fecha").innerHTML =
-            "Fecha y hora: " + fecha;
-    </script>
+
+
+<div id="forms" class="section">
+    <div class="form-container">
+
+        <h2>Solicitud de Servicio</h2>
+
+        <form onsubmit="enviarFormulario(event)">
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Correo electrónico" required>
+
+            <select required>
+                <option value="">Seleccione un servicio</option>
+                <option>mantenimiento </option>
+                <option>almacenamiento de nube</option>
+                <option>cluster de base de datos</option>
+            </select>
+
+            <textarea placeholder="Describe tu proyecto"></textarea>
+
+            <button type="submit">Enviar Solicitud</button>
+        </form>
+
+        <div id="respuesta"></div>
+
+    </div>
+</div>
+
+<div id="dynamic" class="section">
+    <div class="dynamic-content">
+
+        <button onclick="mostrarHora()">Hora Actual</button>
+        <button onclick="mostrarFrase()">Frase</button>
+
+        <div id="dynamicInfo">
+            Bienvenido a NebulaApp.
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">
+    ⚡ NebulaApp · Conectividad Global · Alta Disponibilidad
+</div>
+```
+
+</div>
+
+<script>
+
+function showSection(id){
+
+    document.querySelectorAll('.section').forEach(sec=>{
+        sec.style.display='none';
+    });
+
+    document.getElementById(id).style.display='block';
+
+    document.querySelectorAll('.menu li').forEach(li=>{
+        li.classList.remove('active');
+    });
+
+    event.target.classList.add('active');
+}
+
+function enviarFormulario(e){
+    e.preventDefault();
+
+    document.getElementById('respuesta').innerHTML=
+    '<p style="color:#00ff88;margin-top:15px;">✅ Solicitud enviada correctamente.</p>';
+}
+
+function mostrarHora(){
+
+    const ahora=new Date();
+
+    document.getElementById('dynamicInfo').innerHTML=
+    '<h2>'+ahora.toLocaleTimeString()+'</h2>';
+}
+
+function mostrarFrase(){
+
+    const frases=[
+        'La innovación distingue a los líderes.',
+        'La nube impulsa el futuro digital.',
+        'La tecnología conecta al mundo.',
+        'La simplicidad es la máxima sofisticación.'
+    ];
+
+    const aleatoria=frases[Math.floor(Math.random()*frases.length)];
+
+    document.getElementById('dynamicInfo').innerHTML=
+    '<h3>'+aleatoria+'</h3>';
+}
+
+</script>
 
 </body>
 </html>
